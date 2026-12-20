@@ -1,0 +1,8 @@
+{
+  "scope": "libSQL 嵌入式副本 WAL 帧同步引擎，校验代次一致、帧号单调递增与页校验和，异常帧原子拒绝。",
+  "domain": "代次匹配 0..1、起始帧号 0..2、帧数 0..3、校验和有效位 0..1 共 48 组同步场景。",
+  "mutant": [
+    "    if frame_gen != rep.generation {",
+    "    if frame_gen == rep.generation {"
+  ]
+}
