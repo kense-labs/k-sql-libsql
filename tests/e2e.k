@@ -17,5 +17,20 @@ fn main() {
     let v1: i64[1] = [5];
     let r2 = sql_libsql::sync_replica(rep2, 1, 1, v1[..], c1[..], 1);
     assert(r2.ok && rep2.applied_frame == 1 && rep.applied_frame == 2);
+    // diagnostic coverage
+    assert(sql_libsql::libsql_diagnostic(0) == "ok");
+    assert(sql_libsql::libsql_diagnostic(1) == "replica generation mismatch");
+    assert(sql_libsql::libsql_diagnostic(2) == "non-contiguous frame number");
+    assert(sql_libsql::libsql_diagnostic(3) == "corrupted frame checksum");
+    assert(sql_libsql::libsql_diagnostic(99) == "empty frame batch");
+    assert(sql_libsql::libsql_diagnostic(-1) == "empty frame batch");
+    // edge coverage
+    let e_emp = sql_libsql::sync_replica(rep, 2, 3, vals[..], csums[..], 0);
+    assert(!e_emp.ok && e_emp.rc == 4);
+    let e_gap = sql_libsql::sync_replica(rep, 2, 5, vals[..], csums[..], 1);
+    assert(!e_gap.ok && e_gap.rc == 2);
+    let bad_c: i64[1] = [0];
+    let e_crc = sql_libsql::sync_replica(rep, 2, 3, v1[..], bad_c[..], 1);
+    assert(!e_crc.ok && e_crc.rc == 3);
     print("E2E OK");
 }
