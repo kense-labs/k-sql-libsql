@@ -1,7 +1,7 @@
 namespace sql_libsql;
 
 import std;
-import .internal.core;
+import .internal.sql_libsql_core;
 
 struct ReplicaState {
     generation:    i64 = 1,
@@ -25,7 +25,7 @@ fn libsql_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn compute_checksum(gen: i64, frame_no: i64, page_val: i64) -> i64 {
-    return core::frame_checksum(gen, frame_no, page_val);
+    return sql_libsql_core::frame_checksum(gen, frame_no, page_val);
 }
 
 fn sync_replica(rep: ReplicaState&, frame_gen: i64, start_frame: i64, page_vals: const i64[:], csums: const i64[:], count: i64) -> SyncResult {
@@ -41,7 +41,7 @@ fn sync_replica(rep: ReplicaState&, frame_gen: i64, start_frame: i64, page_vals:
     var delta_sum: i64 = 0;
     for i in 0..count {
         let fno = start_frame + i;
-        if core::frame_checksum(frame_gen, fno, page_vals[i]) != csums[i] {
+        if sql_libsql_core::frame_checksum(frame_gen, fno, page_vals[i]) != csums[i] {
             return SyncResult { ok: false, rc: 3, new_frame: rep.applied_frame, applied: 0 };
         }
         delta_sum += page_vals[i];

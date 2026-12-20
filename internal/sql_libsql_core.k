@@ -1,4 +1,4 @@
-namespace core;
+namespace sql_libsql_core;
 
 import std;
 
