@@ -1,6 +1,6 @@
 # k-sql-libsql
 
-K0613 · 远程嵌入式数据库 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0613 · 远程嵌入式数据库 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 libSQL 嵌入式副本 WAL 帧同步引擎，校验代次一致、帧号单调递增与页校验和，异常帧原子拒绝。
 
@@ -11,7 +11,7 @@ libSQL 嵌入式副本 WAL 帧同步引擎，校验代次一致、帧号单调�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import sql_libsql;`：
 
 ```sh
-k add kense-labs/k-sql-libsql --version "^0.1.0"
+k add kense-labs/k-sql-libsql --version "^0.1.1"
 k lock
 k audit
 ```
