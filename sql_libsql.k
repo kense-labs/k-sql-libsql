@@ -16,7 +16,7 @@ struct SyncResult {
     applied:   i64  = 0,
 }
 
-fn libsql_diagnostic(rc: i64) -> const u8[:] {
+inline fn libsql_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "replica generation mismatch"; }
     if rc == 2 { return "non-contiguous frame number"; }
@@ -24,11 +24,11 @@ fn libsql_diagnostic(rc: i64) -> const u8[:] {
     return "empty frame batch";
 }
 
-fn compute_checksum(gen: i64, frame_no: i64, page_val: i64) -> i64 {
+inline fn compute_checksum(gen: i64, frame_no: i64, page_val: i64) -> i64 {
     return sql_libsql_core::frame_checksum(gen, frame_no, page_val);
 }
 
-fn sync_replica(rep: ReplicaState&, frame_gen: i64, start_frame: i64, page_vals: const i64[:], csums: const i64[:], count: i64) -> SyncResult {
+inline fn sync_replica(rep: ReplicaState&, frame_gen: i64, start_frame: i64, page_vals: const i64[:], csums: const i64[:], count: i64) -> SyncResult {
     if count <= 0 || count > page_vals.len || count > csums.len {
         return SyncResult { ok: false, rc: 4, new_frame: rep.applied_frame, applied: 0 };
     }
